@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAMR Quest - Escape Game</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="escape-game-styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- ========================================
+         ÉCRAN DE BIENVENUE ESCAPE GAME
+    ======================================== -->
+    <div id="eg-welcome-screen" class="screen active eg-screen">
+        <div class="eg-welcome-content">
+            <div class="eg-logo">⚗️</div>
+            <h1 class="eg-title">RAMR QUEST</h1>
+            <p class="eg-subtitle">Escape Game - Mode Urgent</p>
+            
+            <div class="eg-narrative">
+                <p id="eg-narrative-text">
+                    🚨 ALERTE CONTAMINATION 🚨<br><br>
+                    La zone MR113 a signalé une anomalie critique lors de la dernière répartition.
+                    Vous disposez de 10-15 minutes pour identifier et corriger l'erreur.
+                </p>
+            </div>
+
+            <div class="eg-difficulty-info">
+                <p>Niveau : <strong>MOYEN</strong> | Format : <strong id="eg-format-display">Aléatoire</strong></p>
+            </div>
+
+            <button id="eg-btn-start" class="btn btn-primary btn-large eg-btn">
+                <span class="btn-icon">🚀</span>
+                <span class="btn-text">Démarrer la Mission</span>
+            </button>
+
+            <p class="eg-footer-text">Bonne chance... Le temps presse !</p>
+        </div>
+    </div>
+
+    <!-- ========================================
+         ÉCRAN PRINCIPAL ESCAPE GAME
+    ======================================== -->
+    <div id="eg-main-screen" class="screen eg-screen">
+        <!-- Barre supérieure : Chronomètre + Score -->
+        <div class="eg-header">
+            <div class="eg-timer-section">
+                <div class="eg-timer" id="eg-timer">
+                    <span class="eg-timer-icon">⏱️</span>
+                    <span id="eg-time-display">10:00</span>
+                </div>
+                <p class="eg-timer-alert" id="eg-timer-alert" style="display: none;">⚠️ Temps Critique !</p>
+            </div>
+
+            <div class="eg-header-center">
+                <h2 id="eg-room-title" class="eg-room-title">Zone MR113</h2>
+                <p id="eg-room-location" class="eg-room-location">Salle 1/6</p>
+            </div>
+
+            <div class="eg-score-section">
+                <div class="eg-score">
+                    <span class="eg-score-icon">⭐</span>
+                    <span id="eg-score-display">0</span>
+                </div>
+                <p class="eg-score-label">Points</p>
+            </div>
+        </div>
+
+        <!-- Contenu principal (salle) -->
+        <div class="eg-content">
+            <div class="eg-room-container">
+                <!-- Description & Narration -->
+                <div class="eg-room-narrative">
+                    <h3 id="eg-room-narrative-title">Narrative</h3>
+                    <p id="eg-room-narrative-text">Chargement...</p>
+                </div>
+
+                <!-- Énigme -->
+                <div class="eg-riddle-container">
+                    <div class="eg-riddle-card">
+                        <h4 class="eg-riddle-title">🔐 ÉNIGME À RÉSOUDRE</h4>
+                        <p id="eg-riddle-question" class="eg-riddle-question">Chargement...</p>
+
+                        <!-- Type: Choice (Choix multiples) -->
+                        <div id="eg-riddle-choices" class="eg-riddle-options" style="display: none;">
+                            <!-- Généré dynamiquement -->
+                        </div>
+
+                        <!-- Type: Code/Number (Saisie libre) -->
+                        <div id="eg-riddle-input" class="eg-riddle-input" style="display: none;">
+                            <input type="text" id="eg-answer-input" placeholder="Votre réponse..." class="eg-input-field">
+                            <span id="eg-input-unit" class="eg-input-unit"></span>
+                        </div>
+
+                        <!-- Type: Sequence (Drag-drop) -->
+                        <div id="eg-riddle-sequence" class="eg-riddle-sequence" style="display: none;">
+                            <p>Drag-drop à implémenter</p>
+                        </div>
+
+                        <!-- Boutons d'action -->
+                        <div class="eg-riddle-actions">
+                            <button id="eg-btn-hint" class="btn btn-secondary eg-btn-small">
+                                <span>💡</span> Indice
+                            </button>
+                            <button id="eg-btn-submit" class="btn btn-primary eg-btn-medium">
+                                <span>✓</span> Valider
+                            </button>
+                        </div>
+
+                        <!-- Messages -->
+                        <div id="eg-riddle-feedback" class="eg-riddle-feedback" style="display: none;">
+                            <p id="eg-feedback-message"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Barre de progression des salles -->
+                <div class="eg-rooms-progress">
+                    <h4>Progression</h4>
+                    <div id="eg-rooms-list" class="eg-rooms-list">
+                        <!-- Généré dynamiquement -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Panneau latéral : DDL & Infos -->
+            <div class="eg-sidebar">
+                <div class="eg-ddl-panel">
+                    <h3>📋 DOSSIER DE LOT</h3>
+                    <div class="eg-ddl-content">
+                        <div class="eg-ddl-row">
+                            <span class="eg-ddl-label">Lot :</span>
+                            <span class="eg-ddl-value" id="eg-ddl-lot">-</span>
+                        </div>
+                        <div class="eg-ddl-row">
+                            <span class="eg-ddl-label">Format :</span>
+                            <span class="eg-ddl-value" id="eg-ddl-format">-</span>
+                        </div>
+                        <div class="eg-ddl-row">
+                            <span class="eg-ddl-label">Volume :</span>
+                            <span class="eg-ddl-value" id="eg-ddl-volume">-</span>
+                        </div>
+                        <div class="eg-ddl-row">
+                            <span class="eg-ddl-label">Couleur :</span>
+                            <span class="eg-ddl-value" id="eg-ddl-color">-</span>
+                        </div>
+                        <div class="eg-ddl-row">
+                            <span class="eg-ddl-label">Vol. Réel :</span>
+                            <span class="eg-ddl-value" id="eg-ddl-real-volume">-</span>
+                        </div>
+                        <hr class="eg-divider">
+                        <p class="eg-ddl-subtitle">Grille LIMS :</p>
+                        <div class="eg-ddl-row">
+                            <span class="eg-ddl-label">Virologie :</span>
+                            <span class="eg-ddl-value" id="eg-lims-virologie">-</span>
+                        </div>
+                        <div class="eg-ddl-row">
+                            <span class="eg-ddl-label">Retest :</span>
+                            <span class="eg-ddl-value" id="eg-lims-retest">-</span>
+                        </div>
+                        <div class="eg-ddl-row">
+                            <span class="eg-ddl-label">Contre-exp. :</span>
+                            <span class="eg-ddl-value" id="eg-lims-ce">-</span>
+                        </div>
+                        <div class="eg-ddl-row">
+                            <span class="eg-ddl-label">Échantillons :</span>
+                            <span class="eg-ddl-value" id="eg-lims-samples">-</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="eg-stats-panel">
+                    <h3>📊 STATISTIQUES</h3>
+                    <div class="eg-stats-content">
+                        <div class="eg-stat-item">
+                            <span class="eg-stat-label">Indices</span>
+                            <span class="eg-stat-value" id="eg-stats-hints">0</span>
+                        </div>
+                        <div class="eg-stat-item">
+                            <span class="eg-stat-label">Erreurs</span>
+                            <span class="eg-stat-value" id="eg-stats-errors">0</span>
+                        </div>
+                        <div class="eg-stat-item">
+                            <span class="eg-stat-label">Salles</span>
+                            <span class="eg-stat-value" id="eg-stats-rooms">0/6</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Boutons de contrôle -->
+        <div class="eg-footer">
+            <button id="eg-btn-pause" class="btn btn-secondary eg-btn-small">
+                <span>⏸️</span> Pause
+            </button>
+            <button id="eg-btn-abandon" class="btn btn-danger eg-btn-small">
+                <span>🚪</span> Abandonner
+            </button>
+        </div>
+    </div>
+
+    <!-- ========================================
+         ÉCRAN FIN DE JEU (VICTOIRE/DÉFAITE)
+    ======================================== -->
+    <div id="eg-end-screen" class="screen eg-screen">
+        <div class="eg-end-content">
+            <div id="eg-end-status" class="eg-end-status">
+                <!-- Généré dynamiquement -->
+            </div>
+
+            <div class="eg-end-stats">
+                <h3>📊 Résultats</h3>
+                <div class="eg-end-stat">
+                    <span class="eg-end-label">Points :</span>
+                    <span class="eg-end-value" id="eg-end-score">0</span>
+                </div>
+                <div class="eg-end-stat">
+                    <span class="eg-end-label">Temps :</span>
+                    <span class="eg-end-value" id="eg-end-time">0:00</span>
+                </div>
+                <div class="eg-end-stat">
+                    <span class="eg-end-label">Salles :</span>
+                    <span class="eg-end-value" id="eg-end-rooms">0/6</span>
+                </div>
+                <div class="eg-end-stat">
+                    <span class="eg-end-label">Indices :</span>
+                    <span class="eg-end-value" id="eg-end-hints">0</span>
+                </div>
+                <div class="eg-end-stat">
+                    <span class="eg-end-label">Erreurs :</span>
+                    <span class="eg-end-value" id="eg-end-errors">0</span>
+                </div>
+            </div>
+
+            <div class="eg-end-actions">
+                <button id="eg-btn-restart" class="btn btn-primary btn-large eg-btn">
+                    <span>🔄</span> Nouvelle Partie
+                </button>
+                <button id="eg-btn-menu" class="btn btn-secondary btn-large eg-btn">
+                    <span>🏠</span> Retour Menu
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================
+         ÉCRAN PAUSE
+    ======================================== -->
+    <div id="eg-pause-screen" class="screen eg-screen eg-modal">
+        <div class="eg-pause-content">
+            <h2>⏸️ JEU EN PAUSE</h2>
+            <p>Vous pouvez reprendre votre mission à tout moment.</p>
+            
+            <div class="eg-pause-stats">
+                <div class="eg-pause-stat">
+                    <span>Temps utilisé</span>
+                    <span id="eg-pause-time">0:00</span>
+                </div>
+                <div class="eg-pause-stat">
+                    <span>Points actuels</span>
+                    <span id="eg-pause-score">0</span>
+                </div>
+                <div class="eg-pause-stat">
+                    <span>Salles complétées</span>
+                    <span id="eg-pause-rooms">0/6</span>
+                </div>
+            </div>
+
+            <div class="eg-pause-actions">
+                <button id="eg-btn-resume" class="btn btn-primary btn-large eg-btn">
+                    <span>▶️</span> Reprendre
+                </button>
+                <button id="eg-btn-abandon-confirm" class="btn btn-danger eg-btn">
+                    <span>❌</span> Abandonner
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="escape-game-data.js"></script>
+    <script src="escape-game-engine.js"></script>
+    <script src="escape-game-ui.js"></script>
+</body>
+</html>

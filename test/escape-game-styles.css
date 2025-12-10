@@ -1,0 +1,900 @@
+/* ============================================
+   RAMR Quest - Styles Escape Game
+   ============================================ */
+
+/* ============================================
+   VARIABLES CSS ESCAPE GAME - STYLE PIXEL ART
+   ============================================ */
+:root {
+    /* Couleurs rétro gaming */
+    --eg-bg-primary: #1a1a2e;
+    --eg-bg-secondary: #16213e;
+    --eg-bg-card: #0f3460;
+    --eg-accent-danger: #e94b3c;
+    --eg-accent-warning: #f5a623;
+    --eg-accent-success: #2ecc71;
+    --eg-accent-info: #00d9ff;
+    --eg-accent-pink: #ff006e;
+    --eg-accent-purple: #8338ec;
+    --eg-text-primary: #ffffff;
+    --eg-text-secondary: #b8b8d1;
+    --eg-border: #533483;
+    --eg-shadow-lg: 0 8px 0 rgba(0, 0, 0, 0.8);
+    --eg-glow-danger: 0 0 20px rgba(233, 75, 60, 0.8);
+    --eg-glow-success: 0 0 20px rgba(46, 204, 113, 0.8);
+    /* Font pixel art */
+    --font-pixel: 'Press Start 2P', 'Courier New', monospace;
+}
+
+/* ============================================
+   ÉCRAN DE BIENVENUE
+   ============================================ */
+.eg-welcome-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 2rem;
+    background: linear-gradient(135deg, #0a0e17 0%, #1a2d4a 50%, #131a2b 100%);
+    text-align: center;
+}
+
+.eg-logo {
+    font-size: 6rem;
+    margin-bottom: 2rem;
+    animation: jump 0.6s infinite;
+    filter: drop-shadow(4px 4px 0 rgba(255, 0, 110, 0.8));
+}
+
+.eg-title {
+    font-family: var(--font-pixel);
+    font-size: 2rem;
+    font-weight: 400;
+    color: #00d9ff;
+    margin-bottom: 0.5rem;
+    text-shadow: 4px 4px 0 #533483, 8px 8px 0 rgba(0, 0, 0, 0.5);
+    letter-spacing: 2px;
+}
+
+.eg-subtitle {
+    font-family: var(--font-pixel);
+    font-size: 0.8rem;
+    color: #ff006e;
+    margin-bottom: 2rem;
+    font-weight: 400;
+    text-shadow: 2px 2px 0 #533483;
+}
+
+.eg-narrative {
+    background: rgba(0, 212, 255, 0.1);
+    border: 2px solid #00d4ff;
+    border-radius: 1rem;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    max-width: 600px;
+    line-height: 1.8;
+    font-size: 1.1rem;
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+}
+
+.eg-difficulty-info {
+    margin-bottom: 2rem;
+    font-size: 1.1rem;
+    color: var(--eg-text-secondary);
+}
+
+.eg-difficulty-info strong {
+    color: #f59e0b;
+    font-weight: 700;
+}
+
+.eg-footer-text {
+    margin-top: 2rem;
+    font-size: 1rem;
+    color: var(--eg-text-secondary);
+    font-style: italic;
+}
+
+/* ============================================
+   HEADER ESCAPE GAME
+   ============================================ */
+.eg-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 2rem;
+    background: linear-gradient(180deg, #0f3460, #16213e);
+    border-bottom: 4px solid #ff006e;
+    box-shadow: 0 4px 0 rgba(0, 0, 0, 0.8);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.eg-timer-section,
+.eg-score-section {
+    flex: 1;
+}
+
+.eg-header-center {
+    flex: 2;
+    text-align: center;
+}
+
+.eg-timer {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #ff006e;
+    font-family: var(--font-pixel);
+}
+
+.eg-timer-icon {
+    font-size: 2rem;
+    animation: jump 0.4s infinite;
+}
+
+#eg-time-display {
+    min-width: 80px;
+}
+
+.eg-timer-alert {
+    color: #e94b3c;
+    font-size: 0.7rem;
+    margin-top: 0.5rem;
+    animation: blink 0.3s infinite;
+    font-family: var(--font-pixel);
+}
+
+.eg-room-title {
+    font-family: var(--font-pixel);
+    font-size: 1.4rem;
+    color: #00d9ff;
+    margin: 0;
+    text-shadow: 3px 3px 0 #533483;
+}
+
+.eg-room-location {
+    font-size: 0.7rem;
+    color: var(--eg-text-secondary);
+    margin: 0.5rem 0 0 0;
+    font-family: var(--font-pixel);
+}
+
+.eg-score {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #2ecc71;
+    text-align: right;
+    font-family: var(--font-pixel);
+}
+
+.eg-score-icon {
+    font-size: 1.8rem;
+}
+
+.eg-score-label {
+    font-size: 0.6rem;
+    color: var(--eg-text-secondary);
+    text-align: right;
+    margin: 0;
+    font-family: var(--font-pixel);
+}
+
+/* ============================================
+   CONTENU PRINCIPAL
+   ============================================ */
+.eg-content {
+    display: grid;
+    grid-template-columns: 1fr 350px;
+    gap: 2rem;
+    padding: 2rem;
+    min-height: calc(100vh - 200px);
+    background: var(--eg-bg-primary);
+    overflow-y: auto;
+}
+
+.eg-room-container {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+/* Description narrative */
+.eg-room-narrative {
+    background: rgba(124, 58, 237, 0.1);
+    border-left: 4px solid #7c3aed;
+    padding: 1.5rem;
+    border-radius: 0.5rem;
+}
+
+.eg-room-narrative h3 {
+    margin: 0 0 1rem 0;
+    color: #a78bfa;
+    font-size: 1.1rem;
+}
+
+.eg-room-narrative p {
+    margin: 0;
+    color: var(--eg-text-primary);
+    line-height: 1.6;
+}
+
+/* Conteneur énigme */
+.eg-riddle-container {
+    flex: 1;
+}
+
+.eg-riddle-card {
+    background: linear-gradient(135deg, rgba(15, 52, 96, 0.95), rgba(22, 33, 62, 0.95));
+    border: 4px solid #ff006e;
+    border-radius: 0;
+    padding: 2rem;
+    box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.8);
+}
+
+.eg-riddle-title {
+    font-family: var(--font-pixel);
+    font-size: 1.1rem;
+    color: #ff006e;
+    margin: 0 0 1.5rem 0;
+    text-shadow: 3px 3px 0 rgba(0, 0, 0, 0.8);
+}
+
+.eg-riddle-question {
+    font-size: 1.2rem;
+    color: var(--eg-text-primary);
+    margin-bottom: 2rem;
+    line-height: 1.6;
+}
+
+/* Options (choix multiples) */
+.eg-riddle-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.eg-option {
+    padding: 1rem;
+    border: 3px solid #533483;
+    border-radius: 0;
+    background: rgba(19, 26, 43, 0.8);
+    cursor: pointer;
+    transition: all 0.1s ease;
+    font-size: 1rem;
+    color: var(--eg-text-primary);
+    text-align: left;
+    box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.6);
+    font-family: var(--font-pixel);
+    font-size: 0.65rem;
+}
+
+.eg-option:hover {
+    border-color: #00d9ff;
+    background: rgba(0, 217, 255, 0.1);
+    box-shadow: 4px 4px 0 rgba(0, 217, 255, 0.4);
+}
+
+.eg-option.selected {
+    border-color: #2ecc71;
+    background: rgba(46, 204, 113, 0.2);
+    box-shadow: 4px 4px 0 rgba(46, 204, 113, 0.5);
+}
+
+/* Saisie libre (code/nombre) */
+.eg-riddle-input {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.eg-input-field {
+    flex: 1;
+    padding: 1rem;
+    border: 3px solid #00d9ff;
+    border-radius: 0;
+    background: rgba(10, 14, 23, 0.8);
+    color: var(--eg-text-primary);
+    font-family: var(--font-pixel);
+    font-size: 0.8rem;
+    transition: all 0.1s ease;
+    box-shadow: 3px 3px 0 rgba(0, 217, 255, 0.3);
+}
+
+.eg-input-field:focus {
+    outline: none;
+    box-shadow: 4px 4px 0 rgba(0, 217, 255, 0.6);
+    border-color: #00d9ff;
+}
+
+.eg-input-unit {
+    display: flex;
+    align-items: center;
+    color: var(--eg-text-secondary);
+    font-size: 0.9rem;
+    padding: 0 1rem;
+    background: rgba(52, 68, 88, 0.5);
+    border-radius: 0.5rem;
+}
+
+/* Boutons d'action */
+.eg-riddle-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.eg-btn {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 0;
+    border-bottom: 4px solid rgba(0, 0, 0, 0.8);
+    border-right: 4px solid rgba(0, 0, 0, 0.8);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.1s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-pixel);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+}
+
+.eg-btn:active {
+    border-bottom: 2px solid rgba(0, 0, 0, 0.8);
+    border-right: 2px solid rgba(0, 0, 0, 0.8);
+    transform: translate(2px, 2px);
+}
+
+.eg-btn-small {
+    padding: 0.5rem 1rem;
+    font-size: 0.6rem;
+}
+
+.eg-btn-medium {
+    padding: 0.75rem 2rem;
+    font-size: 0.7rem;
+}
+
+.btn-primary {
+    background: linear-gradient(180deg, #00d9ff, #00b8cc);
+    color: #1a1a2e;
+    box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.6);
+    border-bottom: 4px solid #0088aa;
+    border-right: 4px solid #0088aa;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(180deg, #00e8ff, #00ccdd);
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background: rgba(131, 56, 236, 0.6);
+    color: #ffffff;
+    border: 3px solid #8338ec;
+    box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.6);
+}
+
+.btn-secondary:hover {
+    background: rgba(131, 56, 236, 0.8);
+    box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.6);
+}
+
+.btn-danger {
+    background: rgba(233, 75, 60, 0.7);
+    color: #ffffff;
+    border: 3px solid #e94b3c;
+    box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.6);
+}
+
+.btn-danger:hover {
+    background: rgba(233, 75, 60, 0.9);
+    box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.6);
+}
+
+/* Feedback */
+.eg-riddle-feedback {
+    margin-top: 1.5rem;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    font-size: 1.1rem;
+    text-align: center;
+    font-weight: 600;
+}
+
+.eg-riddle-feedback.success {
+    background: rgba(16, 185, 129, 0.15);
+    border: 2px solid #10b981;
+    color: #34d399;
+    box-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
+}
+
+.eg-riddle-feedback.error {
+    background: rgba(239, 68, 68, 0.15);
+    border: 2px solid #ef4444;
+    color: #f87171;
+    box-shadow: 0 0 20px rgba(239, 68, 68, 0.3);
+}
+
+#eg-feedback-message {
+    margin: 0;
+}
+
+/* Progression des salles */
+.eg-rooms-progress {
+    background: rgba(124, 58, 237, 0.1);
+    border: 2px solid #7c3aed;
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+}
+
+.eg-rooms-progress h4 {
+    margin: 0 0 1rem 0;
+    color: #a78bfa;
+}
+
+.eg-rooms-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+}
+
+.eg-room-badge {
+    padding: 0.75rem;
+    border-radius: 0.375rem;
+    text-align: center;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.eg-room-badge.locked {
+    background: rgba(100, 116, 139, 0.3);
+    color: #64748b;
+}
+
+.eg-room-badge.unlocked {
+    background: rgba(0, 212, 255, 0.1);
+    color: #00d4ff;
+    border-color: #00d4ff;
+    cursor: pointer;
+}
+
+.eg-room-badge.unlocked:hover {
+    box-shadow: 0 0 15px rgba(0, 212, 255, 0.2);
+}
+
+.eg-room-badge.completed {
+    background: rgba(16, 185, 129, 0.2);
+    color: #34d399;
+    border-color: #10b981;
+}
+
+.eg-room-badge.current {
+    background: #ef4444;
+    color: white;
+    border-color: #f87171;
+    box-shadow: 0 0 20px rgba(239, 68, 68, 0.4);
+}
+
+/* ============================================
+   BARRE LATÉRALE
+   ============================================ */
+.eg-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.eg-ddl-panel,
+.eg-stats-panel {
+    background: linear-gradient(135deg, rgba(13, 20, 35, 0.9), rgba(26, 45, 74, 0.9));
+    border: 2px solid #7c3aed;
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    box-shadow: 0 0 20px rgba(124, 58, 237, 0.2);
+}
+
+.eg-ddl-panel h3,
+.eg-stats-panel h3 {
+    margin: 0 0 1rem 0;
+    font-size: 1.1rem;
+    color: #a78bfa;
+}
+
+.eg-ddl-content {
+    font-size: 0.9rem;
+}
+
+.eg-ddl-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid rgba(124, 58, 237, 0.2);
+}
+
+.eg-ddl-row:last-child {
+    border-bottom: none;
+}
+
+.eg-ddl-label {
+    color: var(--eg-text-secondary);
+}
+
+.eg-ddl-value {
+    color: var(--eg-text-primary);
+    font-weight: 600;
+    font-family: 'Courier Prime', monospace;
+}
+
+.eg-ddl-subtitle {
+    margin: 1rem 0 0.5rem 0;
+    color: #a78bfa;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.eg-divider {
+    border: none;
+    border-top: 1px solid rgba(124, 58, 237, 0.3);
+    margin: 1rem 0;
+}
+
+.eg-stats-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.eg-stat-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.75rem;
+    background: rgba(0, 212, 255, 0.1);
+    border-left: 3px solid #00d4ff;
+    border-radius: 0.375rem;
+}
+
+.eg-stat-label {
+    color: var(--eg-text-secondary);
+}
+
+.eg-stat-value {
+    color: #00d4ff;
+    font-weight: 700;
+    font-size: 1.1rem;
+    font-family: 'Courier Prime', monospace;
+}
+
+/* ============================================
+   FOOTER ESCAPE GAME
+   ============================================ */
+.eg-footer {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    padding: 1.5rem;
+    background: rgba(13, 20, 35, 0.9);
+    border-top: 2px solid #00d4ff;
+    position: sticky;
+    bottom: 0;
+}
+
+/* ============================================
+   ÉCRAN FIN DE JEU
+   ============================================ */
+.eg-end-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 2rem;
+    background: linear-gradient(135deg, #0a0e17 0%, #1a2d4a 50%, #131a2b 100%);
+}
+
+.eg-end-status {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.eg-end-status.victory h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 3rem;
+    color: #10b981;
+    text-shadow: 0 0 30px rgba(16, 185, 129, 0.5);
+    margin: 0 0 1rem 0;
+}
+
+.eg-end-status.defeat h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 3rem;
+    color: #ef4444;
+    text-shadow: 0 0 30px rgba(239, 68, 68, 0.5);
+    margin: 0 0 1rem 0;
+}
+
+.eg-end-message {
+    font-size: 1.2rem;
+    color: var(--eg-text-primary);
+    max-width: 500px;
+}
+
+.eg-end-stats {
+    background: linear-gradient(135deg, rgba(13, 20, 35, 0.9), rgba(26, 45, 74, 0.9));
+    border: 2px solid #00d4ff;
+    border-radius: 1rem;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    max-width: 500px;
+    width: 100%;
+    box-shadow: 0 0 30px rgba(0, 212, 255, 0.3);
+}
+
+.eg-end-stats h3 {
+    margin: 0 0 1.5rem 0;
+    color: #00d4ff;
+    font-size: 1.3rem;
+}
+
+.eg-end-stat {
+    display: flex;
+    justify-content: space-between;
+    padding: 1rem;
+    border-bottom: 1px solid rgba(0, 212, 255, 0.2);
+    font-size: 1.1rem;
+}
+
+.eg-end-stat:last-child {
+    border-bottom: none;
+}
+
+.eg-end-label {
+    color: var(--eg-text-secondary);
+}
+
+.eg-end-value {
+    color: #10b981;
+    font-weight: 700;
+    font-family: 'Courier Prime', monospace;
+    font-size: 1.2rem;
+}
+
+.eg-end-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    width: 100%;
+    max-width: 400px;
+}
+
+.btn-large {
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+    width: 100%;
+    justify-content: center;
+}
+
+/* ============================================
+   MODAL PAUSE
+   ============================================ */
+.eg-modal {
+    display: none !important;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.8);
+    z-index: 1000;
+    backdrop-filter: blur(5px);
+}
+
+.eg-modal.active {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+}
+
+.eg-pause-content {
+    background: linear-gradient(135deg, rgba(13, 20, 35, 0.95), rgba(26, 45, 74, 0.95));
+    border: 2px solid #00d4ff;
+    border-radius: 1rem;
+    padding: 3rem;
+    max-width: 500px;
+    text-align: center;
+    box-shadow: 0 0 50px rgba(0, 212, 255, 0.3);
+}
+
+.eg-pause-content h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2.5rem;
+    color: #f59e0b;
+    margin: 0 0 1rem 0;
+    text-shadow: 0 0 20px rgba(245, 158, 11, 0.5);
+}
+
+.eg-pause-content p {
+    font-size: 1.1rem;
+    color: var(--eg-text-primary);
+    margin-bottom: 2rem;
+}
+
+.eg-pause-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.eg-pause-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1rem;
+    background: rgba(0, 212, 255, 0.1);
+    border: 2px solid #00d4ff;
+    border-radius: 0.5rem;
+}
+
+.eg-pause-stat span:first-child {
+    font-size: 0.85rem;
+    color: var(--eg-text-secondary);
+    margin-bottom: 0.5rem;
+}
+
+.eg-pause-stat span:last-child {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #00d4ff;
+    font-family: 'Courier Prime', monospace;
+}
+
+.eg-pause-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes blink {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+@keyframes jump {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 1024px) {
+    .eg-content {
+        grid-template-columns: 1fr;
+    }
+
+    .eg-sidebar {
+        flex-direction: row;
+    }
+
+    .eg-riddle-options {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .eg-header {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+    }
+
+    .eg-timer-section,
+    .eg-score-section {
+        flex: none;
+    }
+
+    .eg-title {
+        font-size: 2rem;
+    }
+
+    .eg-riddle-card {
+        padding: 1.5rem;
+    }
+
+    .eg-rooms-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .eg-pause-stats {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .eg-content {
+        padding: 1rem;
+        gap: 1rem;
+    }
+
+    .eg-logo {
+        font-size: 4rem;
+    }
+
+    .eg-title {
+        font-size: 1.8rem;
+    }
+
+    .eg-riddle-card {
+        padding: 1rem;
+    }
+
+    .eg-riddle-question {
+        font-size: 1rem;
+    }
+
+    .eg-riddle-options {
+        gap: 0.5rem;
+    }
+
+    .eg-option {
+        padding: 0.75rem;
+        font-size: 0.9rem;
+    }
+
+    .eg-riddle-actions {
+        flex-direction: column;
+    }
+
+    .eg-btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .eg-rooms-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
